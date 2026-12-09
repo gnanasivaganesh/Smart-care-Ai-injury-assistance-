@@ -1,8 +1,10 @@
 import { NavLink, Outlet } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
 
 const LINKS: [string, string][] = [['/', 'Home'], ['/scan', 'Injury scan'], ['/sos', 'SOS'], ['/assistant', 'Assistant'], ['/seniors', 'Seniors'], ['/aid', 'First aid']]
 
 export default function Layout() {
+  const { user, logout } = useAuth()
   return (
     <>
       <header>
@@ -13,6 +15,8 @@ export default function Layout() {
               <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => (isActive ? 'on' : '')}>{label}</NavLink>
             ))}
           </nav>
+          <span className="who">Hi, {user?.name}</span>
+          <button className="btn alt" onClick={logout}>Log out</button>
         </div>
       </header>
       <main>
