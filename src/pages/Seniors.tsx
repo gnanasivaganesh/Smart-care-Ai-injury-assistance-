@@ -1,16 +1,21 @@
 import { useEffect, useState } from 'react'
 import { DAYS, HR_WEEK } from '../lib/data'
+import { useAuth } from '../context/AuthContext'
 
 export default function Seniors() {
+  const { user } = useAuth()
   const [hr, setHr] = useState(76)
+
   useEffect(() => {
     const t = setInterval(() => setHr(72 + Math.round(Math.random() * 8)), 2500)
     return () => clearInterval(t)
   }, [])
+
   const pts = HR_WEEK.map((v, i) => [20 + i * 46, 130 - (v - 60) * 4])
+
   return (
     <section className="view on">
-      <h2>Ramesh's health today</h2>
+      <h2>{user?.name}'s health today</h2>
       <p className="mute">Sample data for the demo.</p>
       <div className="stat">
         <div className="card"><span className="mute">Heart rate</span><b>{hr}</b>bpm <span className="tag low">Normal</span></div>
